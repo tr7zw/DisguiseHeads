@@ -63,6 +63,12 @@ public abstract class ArmorStandRenderMixin<T extends LivingEntity, V extends En
                 rendering = true;
                 var fakePlayer = (AvatarRenderState) playerRenderer.createRenderState();
                 remapRenderState(livingEntity, fakePlayer);
+                //? if >= 1.21.5 {
+                if (livingEntity instanceof ArmorStandRenderState armorStand) {
+                    fakePlayer.yRot = armorStand.headPose.y();
+                    fakePlayer.xRot = armorStand.headPose.x();
+                }
+                //? }
                 fakePlayer.skin = skin;
                 if (fakePlayer.isBaby) {
                     fakePlayer.scale = 0.5f;
